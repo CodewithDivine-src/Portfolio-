@@ -1,5 +1,6 @@
 import { Outfit } from "next/font/google";
 import "./globals.css";
+import { site } from "@/data/site";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -7,8 +8,8 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  title: "Your Name | Full-Stack Developer",
-  description: "Portfolio of a full-stack developer building secure web apps.",
+  title: `${site.name} | ${site.title}`,
+  description: site.tagline,
 };
 
 export default function RootLayout({ children }) {

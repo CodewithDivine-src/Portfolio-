@@ -6,7 +6,13 @@ import { projects } from "@/data/projects";
 
 const dot = "absolute h-1.5 w-1.5 rounded-full bg-neutral-300";
 
-function Card({ project }) {
+const linkClass =
+  "rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+function Card({ project, hidden }) {
+  // The second copy of the row is hidden from keyboards and screen readers,
+  // so its links must not be reachable by Tab.
+  const tab = hidden ? -1 : undefined;
   return (
     <li className="relative w-72 shrink-0 rounded-2xl border border-line bg-neutral-50 p-4 sm:w-80">
       <span className={`${dot} left-3 top-3`} />
@@ -36,9 +42,36 @@ function Card({ project }) {
           {project.status}
         </span>
       </div>
-      <p className="mb-2 mt-1 px-1 text-sm text-neutral-500">
+      <p className="mt-1 px-1 text-sm text-neutral-500">
         {project.description}
       </p>
+
+      {(project.demo || project.code) && (
+        <div className="mb-1 mt-4 flex gap-2 px-1">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={tab}
+              className={linkClass}
+            >
+              Live demo
+            </a>
+          )}
+          {project.code && (
+            <a
+              href={project.code}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={tab}
+              className={linkClass}
+            >
+              GitHub
+            </a>
+          )}
+        </div>
+      )}
     </li>
   );
 }
@@ -52,7 +85,7 @@ function Row({ hidden }) {
       aria-hidden={hidden ? "true" : undefined}
     >
       {items.map((project, i) => (
-        <Card key={`${project.slug}-${i}`} project={project} />
+        <Card key={`${project.slug}-${i}`} project={project} hidden={hidden} />
       ))}
     </ul>
   );
