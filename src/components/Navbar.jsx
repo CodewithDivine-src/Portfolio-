@@ -2,6 +2,7 @@
 
 import { MotionConfig, motion } from "framer-motion";
 import { site } from "@/data/site";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const iconProps = {
   width: 20,
@@ -81,6 +82,7 @@ export default function Navbar() {
           >
             <FileIcon />
           </a>
+          <ThemeToggle className={iconLink} />
           <span className="h-5 w-px bg-line" aria-hidden="true" />
           <a
             href="#projects"
